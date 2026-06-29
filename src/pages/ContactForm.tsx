@@ -13,6 +13,11 @@ const contactSchema = Yup.object({
   message: Yup.string()
     .min(10, "Message must be at least 10 characters")
     .required("Message is required"),
+
+  domain: Yup.string()
+  .min(10,"messsage must be at least 10 characters")
+  .required("domain is required")
+
 });
 
 const ContactForm = () => {
@@ -76,6 +81,25 @@ const ContactForm = () => {
               />
             </div>
 
+            <div>
+              <label className="block font-semibold mb-1">
+                domain
+              </label>
+
+              <Field
+                as="textarea"
+                rows={2}
+                name="domain"
+                placeholder="enter your domain"
+                className="w-full border rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+
+              <ErrorMessage
+                name="domain"
+                component="div"
+                className="text-red-500 text-sm"
+              />
+            </div>
             <div>
               <label className="block font-semibold mb-1">
                 Message
